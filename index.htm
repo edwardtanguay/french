@@ -1,175 +1,491 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
 
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible"
-		  content="IE=edge">
-	<meta name="viewport"
-		  content="width=device-width, initial-scale=1.0">
-	<title>Resources to Learn French</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Apprendre le français – Ressources par Edward Tanguay</title>
+	<meta name="description" content="Une collection de ressources, de liens, de cartes et de fiches pour apprendre le français, proposée par Edward Tanguay.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 	<style>
-		.easylink {
-			font-size: 18pt;
+		/* ── Design tokens ───────────────────────────────────────── */
+		:root {
+			--bg:         #0f1117;
+			--bg-surface: #161b27;
+			--bg-card:    #1c2336;
+			--border:     #2a3352;
+			--accent:     #4f8ef7;
+			--accent-dim: #2c4fa3;
+			--text:       #e2e8f0;
+			--text-muted: #8892aa;
+			--text-faint: #4a556a;
+			--radius:     10px;
+			--shadow:     0 4px 24px rgba(0,0,0,.45);
+			--transition: .2s ease;
 		}
 
+		/* ── Reset / Base ────────────────────────────────────────── */
+		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+		html { scroll-behavior: smooth; }
+
 		body {
-			font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+			font-family: 'Inter', system-ui, sans-serif;
+			background: var(--bg);
+			color: var(--text);
+			font-size: 15px;
+			line-height: 1.7;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		/* ── Layout ──────────────────────────────────────────────── */
+		.page {
+			max-width: 860px;
+			margin: 0 auto;
+			padding: 0 20px 80px;
+		}
+
+		/* ── Header ──────────────────────────────────────────────── */
+		header {
+			padding: 48px 0 36px;
+			border-bottom: 1px solid var(--border);
+			margin-bottom: 48px;
+		}
+
+		header h1 {
+			font-size: clamp(1.8rem, 5vw, 2.8rem);
+			font-weight: 700;
+			letter-spacing: -0.03em;
+			background: linear-gradient(135deg, #e2e8f0 30%, var(--accent));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			line-height: 1.15;
+			margin-bottom: 8px;
+		}
+
+		header .byline {
+			font-size: .85rem;
+			color: var(--text-muted);
+			letter-spacing: .01em;
+		}
+
+		header .byline a {
+			color: var(--accent);
+			text-decoration: none;
+		}
+
+		header .byline a:hover { text-decoration: underline; }
+
+		/* ── Section headings ────────────────────────────────────── */
+		section { margin-bottom: 52px; }
+
+		section h2 {
+			font-size: 1rem;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: .1em;
+			color: var(--accent);
+			margin-bottom: 18px;
+			padding-bottom: 8px;
+			border-bottom: 1px solid var(--border);
+		}
+
+		/* ── Card ────────────────────────────────────────────────── */
+		.card {
+			background: var(--bg-card);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 22px 26px;
+			box-shadow: var(--shadow);
+		}
+
+		/* ── Letter pronunciation ────────────────────────────────── */
+		.pronunciation-row {
+			font-size: .92rem;
+			line-height: 1.9;
+			color: var(--text-muted);
+			margin-bottom: 16px;
+		}
+
+		.pronunciation-row strong {
+			color: var(--text);
+			font-weight: 600;
+		}
+
+		.pronun-list {
+			list-style: none;
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+			gap: 8px;
+		}
+
+		.pronun-list li {
+			background: var(--bg-surface);
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			padding: 6px 12px;
+			font-size: .85rem;
+			color: var(--text-muted);
+		}
+
+		.pronun-list li strong {
+			color: var(--text);
+		}
+
+		/* ── Learning sites list ─────────────────────────────────── */
+		.link-list {
+			list-style: none;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.link-list li {
+			display: flex;
+			align-items: flex-start;
+			gap: 10px;
+			padding: 11px 14px;
+			border-radius: 7px;
+			background: var(--bg-surface);
+			border: 1px solid var(--border);
+			font-size: .88rem;
+			transition: border-color var(--transition), background var(--transition);
+		}
+
+		.link-list li:hover {
+			border-color: var(--accent-dim);
+			background: var(--bg-card);
+		}
+
+		.link-list li::before {
+			content: '→';
+			color: var(--accent);
+			flex-shrink: 0;
+			margin-top: 1px;
+		}
+
+		.link-list a {
+			color: var(--accent);
+			text-decoration: none;
+			font-weight: 500;
+		}
+
+		.link-list a:hover { text-decoration: underline; }
+
+		.link-list .desc {
+			color: var(--text-muted);
+		}
+
+		/* ── Easy links (quick links section) ───────────────────── */
+		.easy-links {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+		}
+
+		.easy-links a {
+			display: inline-block;
+			padding: 7px 0;
+			color: var(--text);
+			text-decoration: none;
+			font-size: .9rem;
+			border-bottom: 1px solid var(--border);
+			transition: color var(--transition);
+		}
+
+		.easy-links a:last-child { border-bottom: none; }
+
+		.easy-links a:hover { color: var(--accent); }
+
+		/* ── Full-width images ───────────────────────────────────── */
+		.map-section figure {
+			margin: 0;
+		}
+
+		.map-section img {
+			width: 100%;
+			height: auto;
+			display: block;
+			border-radius: var(--radius);
+			border: 1px solid var(--border);
+			box-shadow: var(--shadow);
+		}
+
+		.map-section figcaption {
+			font-size: .78rem;
+			color: var(--text-faint);
+			margin-top: 8px;
+			text-align: center;
+		}
+
+		/* ── Flashcards block ────────────────────────────────────── */
+		.flashcard-intro {
+			color: var(--text-muted);
+			font-size: .88rem;
+			margin-bottom: 16px;
+		}
+
+		.flashcard-intro a {
+			color: var(--accent);
+			text-decoration: none;
+		}
+
+		.flashcard-intro a:hover { text-decoration: underline; }
+
+		.flashcard-block {
+			background: var(--bg-surface);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 20px 22px;
+			overflow-x: auto;
+		}
+
+		.flashcard-block .fc-pair {
+			padding: 10px 0;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.flashcard-block .fc-pair:last-child { border-bottom: none; }
+
+		.fc-en {
+			font-size: .88rem;
+			color: var(--text-muted);
+		}
+
+		.fc-fr {
+			font-size: .92rem;
+			color: var(--text);
+			font-weight: 500;
+		}
+
+		/* ── Soliloquy text ──────────────────────────────────────── */
+		.soliloquy-text {
+			font-size: .92rem;
+			color: var(--text-muted);
+			line-height: 1.8;
+		}
+
+		.soliloquy-text a {
+			color: var(--accent);
+			text-decoration: none;
+			font-weight: 500;
+		}
+
+		.soliloquy-text a:hover { text-decoration: underline; }
+
+		/* ── Notes block ─────────────────────────────────────────── */
+		.notes-block {
+			background: var(--bg-surface);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 18px 22px;
+			font-size: .85rem;
+			color: var(--text-muted);
+			white-space: pre-wrap;
+			font-family: 'Inter', monospace;
+			line-height: 1.8;
+		}
+
+		/* ── Responsive ──────────────────────────────────────────── */
+		@media (max-width: 600px) {
+			.page { padding: 0 14px 60px; }
+			header { padding: 32px 0 24px; margin-bottom: 36px; }
+			.card { padding: 16px 18px; }
+			.pronun-list { grid-template-columns: repeat(2, 1fr); }
 		}
 	</style>
 </head>
 
 <body>
+<div class="page">
 
-	<h1>Learn French</h1>
-	<p style="margin: -20px 0 0 0">project by <a href="http://www.tanguay.info">Edward Tanguay</a></p>
+	<!-- ── Header ── -->
+	<header>
+		<h1>Apprendre le français</h1>
+		<p class="byline">Une collection de ressources personnelles par <a href="http://www.tanguay.info" target="_blank">Edward Tanguay</a></p>
+	</header>
 
-	<p>
-	<h2>Letter pronunciation</h2>
-	<p>ah, bay, say, day, **ö**, eff, **zhay**, **ahsh**, **ee**, **zhee**, kah, ell, emm, enn, oh, pay, **kü**, air,
-		ess, tay, **ü**, **vay**, **doobla-vay**, ix, **ee-GREK**, **zed**</p>
-		<ul>
-			<li>e = **ö**</li>
-			<li>g = **zhay**</li>
-			<li>j = **zhee**</li>
-			<li>v = **vay**</li>
+	<!-- ── Soliloquizing ── -->
+	<section>
+		<h2>Le Soliloque (Parler seul)</h2>
+		<div class="card">
+			<p class="soliloquy-text">
+				Lancez un minuteur de 5 minutes sur votre téléphone, rendez-vous sur 
+				<a href="https://translate.google.com/#en|fr|" target="_blank">Google Traduction</a>
+				et parlez-vous à vous-même dans un monologue intérieur. Si vous ne savez pas comment exprimer une phrase, dites-la du mieux que vous pouvez, puis dictez-la dans Google Traduction. Écoutez ensuite l'audio en français et entraînez-vous à le répéter. Pensez à cliquer sur l'étoile pour l'enregistrer dans votre lexique afin de la réviser plus tard. Continuez ainsi jusqu'à ce que le minuteur sonne.
+			</p>
+		</div>
+	</section>
+
+	<!-- ── Shadowing ── -->
+	<section>
+		<h2>Le Shadowing (Écoute et Répétition)</h2>
+		<div class="card">
+			<p class="soliloquy-text">
+				Écoutez l'un de ces dialogues. Dès que vous entendez une phrase que vous comprenez, répétez-la immédiatement en imitant la prononciation et l'intonation.
+			</p>
+			<div style="margin-top: 12px;">
+				<a href="https://www.youtube.com/@ParisPodcast1" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 500;">Paris Podcast</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- ── Letter Pronunciation ── -->
+	<section>
+		<h2>Prononciation des lettres</h2>
+		<div class="card">
+			<p class="pronunciation-row">
+				ah, bay, say, day, <strong>ö</strong>, eff, <strong>zhay</strong>, <strong>ahsh</strong>, <strong>ee</strong>, <strong>zhee</strong>, kah, ell, emm, enn, oh, pay, <strong>kü</strong>, air, ess, tay, <strong>ü</strong>, <strong>vay</strong>, <strong>doobla-vay</strong>, ix, <strong>ee-GREK</strong>, <strong>zed</strong>
+			</p>
+			<ul class="pronun-list">
+				<li>e &rarr; <strong>ö</strong></li>
+				<li>g &rarr; <strong>zhay</strong></li>
+				<li>j &rarr; <strong>zhee</strong></li>
+				<li>v &rarr; <strong>vay</strong></li>
+			</ul>
+		</div>
+	</section>
+
+	<!-- ── Learning Sites ── -->
+	<section>
+		<h2>Sites d'apprentissage utiles</h2>
+		<ul class="link-list">
+			<li><a href="https://www.youtube.com/@francaisavecnelly/videos" target="_blank">Français avec Nelly</a><span class="desc"> – élégant, voix agréable, intelligent</span></li>
+			<li><a href="https://www.youtube.com/watch?v=hPbsiBrupmM" target="_blank">Cours complet de prononciation française (1 heure)</a><span class="desc"> – cours de prononciation avec Nelly</span></li>
+			<li><a href="https://www.youtube.com/@LeFrenchClub/videos" target="_blank">Le French Club</a><span class="desc"> – animateur dynamique, explications grammaticales très utiles</span></li>
+			<li><a href="https://www.youtube.com/@FrenchMasteryStories" target="_blank">French Mastery Stories</a><span class="desc"> – histoires de 10 minutes, niveau B1 environ, excellent pour la compréhension orale globale</span></li>
+			<li><a href="https://www.youtube.com/@simplyFran%C3%A7aiss/videos" target="_blank">Simply French Podcast</a><span class="desc"> – conversations de 20 minutes, IA ?, homme/femme</span></li>
+			<li><a href="https://conjugator.reverso.net/conjugation-french.html" target="_blank">conjugator.reverso.net</a><span class="desc"> – conjugueur de verbes français</span></li>
+			<li><a href="https://www.youtube.com/@EasyFrenchTalk/videos" target="_blank">Easy French Talk</a><span class="desc"> – longues conversations générées par IA</span></li>
 		</ul>
-		
-	<h2>useful learning sites</h2>
-	<ul class="mainLinks">
-		<li><a href="https://www.youtube.com/@francaisavecnelly/videos" target="_blank">Français avec Nelly</a>: elegant, nice voice, intelligent</li>
-		<li><a href="https://www.youtube.com/watch?v=hPbsiBrupmM" target="_blank">FULL French Pronunciation Course 1 HOUR</a>: pronunciation with Nelly</li>
-		<li><a href="https://www.youtube.com/@LeFrenchClub/videos" target="_blank">Le French Club</a>: animated man, useful grammar explanations</li>
-		<li><a href="https://www.youtube.com/@FrenchMasteryStories" target="_blank">French Mastery Stories</a>: 10-minutes stories, ca. B1, nice bulk listening comprehension</li>
-		<li><a href="https://www.youtube.com/@simplyFran%C3%A7aiss/videos" target="_blank">Simply French Podcast</a>: 20-minute conversations, AI?, man/woman</li>
-		<li><a href="https://conjugator.reverso.net/conjugation-french.html" target="_blank">conjugator.reverso.net</a></li>
-		<li><a href="https://www.youtube.com/@EasyFrenchTalk/videos" target="_blank">Easy French Talk</a>: long AI conversations</li>
-		<li><a href="uuuu" target="_blank">nnnn</a></li>
-		<li><a href="uuuu" target="_blank">nnnn</a></li>
-	</ul>		
+	</section>
 
-	<h2>Links</h2>
-	<a class="easylink"
-	   href="https://blog.humancoders.com/podcast-tech-francais-2649">PODCAST: humancoders</a> <br />
-	<a class="easylink"
-	   href="https://putaindecode.io/podcasts/s01e07-react16-graphql-idls-rpc-et-mauvaise-foi-sur-l-iphone-x">PODCAST:
-		Putaincode</a> <br />
-	<a class="easylink"
-	   href="http://tanguay.info/flashcards/french.htm">revue de presse texte</a> <br />
+	<!-- ── Quick Links ── -->
+	<section>
+		<h2>Liens rapides</h2>
+		<div class="card">
+			<div class="easy-links">
+				<a href="https://blog.humancoders.com/podcast-tech-francais-2649" target="_blank">PODCAST : Human Coders</a>
+				<a href="https://putaindecode.io/podcasts/s01e07-react16-graphql-idls-rpc-et-mauvaise-foi-sur-l-iphone-x" target="_blank">PODCAST : Putain de Code</a>
+				<a href="http://tanguay.info/flashcards/french.htm" target="_blank">Revue de presse texte</a>
+				<a href="http://www.tidyread.com/td/index.php?r=site/read&url=news.google.fr" target="_blank">Google Actualités France</a>
+				<a href="https://tatoeba.org/eng/sentences/search?query=until&from=eng&to=fra" target="_blank">Tatoeba : Anglais &rarr; Français</a>
+				<a href="https://tatoeba.org/eng/sentences/search?query=razu&from=fra&to=eng" target="_blank">Tatoeba : Français &rarr; Anglais</a>
+				<a href="http://www.linguee.fr" target="_blank">Linguee (concordancier)</a>
+				<a href="http://dictionnaire.tv5monde.com" target="_blank">Dictionnaire unilingue TV5 Monde</a>
+				<a href="http://www.conjugation-fr.com" target="_blank">Conjuguer des verbes</a>
+				<a href="http://translate.google.com/#fr|en|" target="_blank">Traduire du français vers l'anglais</a>
+				<a href="http://translate.google.com/#en|fr|" target="_blank">Traduire de l'anglais vers le français</a>
+				<a href="http://mobile.wikipedia.org" target="_blank">Wikipédia</a>
+				<a href="http://maps.google.fr" target="_blank">Plan de ville (Google FR)</a>
+				<a href="http://www.franceculture.fr/" target="_blank">France Culture – radio en direct (bouton rouge)</a>
+				<a href="http://www.parismarathon.com/marathon/2011/docs/Parcours2011.pdf/" target="_blank">Plan du Marathon de Paris</a>
+				<a href="http://raws.adc.rmit.edu.au/~s3286349/blog2/wp-content/uploads/2010/08/metro_map.gif" target="_blank">Plan du métro de Paris</a>
+			</div>
+		</div>
+	</section>
 
-	<a class="easylink"
-	   href="http://www.tidyread.com/td/index.php?r=site/read&url=news.google.fr">google french news</a> <br />
+	<!-- ── DELF B2 ── -->
+	<section>
+		<h2>DELF B2</h2>
+		<div class="card">
+			<div class="easy-links">
+				<a href="http://www.delfdalf.fr/exemple-sujet-delf-b2-tous-publics.html" target="_blank">Exemples de sujets DELF B2 Tout Publics</a>
+				<a href="https://www.learninginstitute.ch/sprachkurse/franzoesischkurs/delf-b1-und-delf-b2/" target="_blank">Learning Institute – exercices, mp3 etc.</a>
+			</div>
+		</div>
+	</section>
 
-	<a class="easylink" href="https://tatoeba.org/eng/sentences/search?query=until&from=eng&to=fra">Tatoeba ENG->FRA</a> <br />
-	<a class="easylink" href="https://tatoeba.org/eng/sentences/search?query=razu&from=fra&to=eng">Tatoeba FRA->ENG</a> <br />
-	<a class="easylink"
-	   href="http://www.linguee.fr">concordance</a> <br />
-	<a class="easylink"
-	   href="http://dictionnaire.tv5monde.com">french/french</a> <br />
-	<a class="easylink"
-	   href="http://www.conjugation-fr.com">conjugate verbs</a><br />
-	<a class="easylink"
-	   href="http://translate.google.com/#fr|en|">translate French to English</a><br />
-	<a class="easylink"
-	   href="http://translate.google.com/#en|fr|">translate English to French</a> <br />
-	<a class="easylink"
-	   href="http://mobile.wikipedia.org">wikipedia</a><br />
-	<a class="easylink"
-	   href="http://maps.google.fr">street map</a><br />
-	<a class="easylink"
-	   href="http://www.franceculture.fr/">french culture news: live streaming, click red button</a><br />
+	<!-- ── Maps ── -->
+	<section class="map-section">
+		<h2>Arrondissements</h2>
+		<figure>
+			<img src="images/arrondissements.jpg" alt="Carte des arrondissements de Paris" loading="lazy">
+			<figcaption>Paris — arrondissements administratifs</figcaption>
+		</figure>
+	</section>
 
-	<a class="easylink"
-	   href="http://www.parismarathon.com/marathon/2011/docs/Parcours2011.pdf/">paris marathon map</a><br />
+	<section class="map-section">
+		<h2>Départements</h2>
+		<figure>
+			<img src="images/departments.png" alt="Carte des départements français" loading="lazy">
+			<figcaption>France — départements</figcaption>
+		</figure>
+	</section>
 
-	<a class="easylink"
-	   href="http://raws.adc.rmit.edu.au/~s3286349/blog2/wp-content/uploads/2010/08/metro_map.gif">paris metro
-		map</a><br />
+	<section class="map-section">
+		<h2>Régions culturelles</h2>
+		<figure>
+			<img src="images/cultural_regions.png" alt="Carte des régions culturelles françaises" loading="lazy">
+			<figcaption>France — régions culturelles</figcaption>
+		</figure>
+	</section>
 
+	<section class="map-section">
+		<h2>Carte de l'Atlas français des années 1980</h2>
+		<figure>
+			<img src="images/french_atlas_map_1980s.jpg" alt="Carte de l'atlas français des années 1980" loading="lazy">
+			<figcaption>France — carte d'atlas vintage des années 1980</figcaption>
+		</figure>
+	</section>
 
+	<!-- ── Flashcards ── -->
+	<section>
+		<h2>Fiches de révision (Flashcards)</h2>
+		<p class="flashcard-intro">
+			Enregistrées au format <a href="http://www.tanguay.info/datapod" target="_blank">Datapod</a> pour servir de source de données.
+			Affichez l'anglais, testez vos connaissances en français :
+		</p>
+		<div class="flashcard-block">
+			<div class="fc-pair">
+				<div class="fc-en">a call for ideas</div>
+				<div class="fc-fr">un appel à idées</div>
+			</div>
+			<div class="fc-pair">
+				<div class="fc-en">no matter what your age or profession</div>
+				<div class="fc-fr">sans limitations d'âge ni de profession</div>
+			</div>
+			<div class="fc-pair">
+				<div class="fc-en">and the winners will be generously rewarded</div>
+				<div class="fc-fr">et les vainqueurs seront généreusement récompensés</div>
+			</div>
+			<div class="fc-pair">
+				<div class="fc-en">at the current exchange rate</div>
+				<div class="fc-fr">au cours actuel</div>
+			</div>
+			<div class="fc-pair">
+				<div class="fc-en">Your offer to meet on Monday at 6pm sounds great.</div>
+				<div class="fc-fr">Ta proposition de rencontre pour lundi 18h me convient.</div>
+			</div>
+			<div class="fc-pair">
+				<div class="fc-en">That would give me a change to discover a new cafe.</div>
+				<div class="fc-fr">Ce sera aussi l'occasion pour moi de découvrir ce café.</div>
+			</div>
+			<div class="fc-pair">
+				<div class="fc-en">if for some reason you can't make it, text me</div>
+				<div class="fc-fr">si tu as un empêchement, envoie-moi un SMS</div>
+			</div>
+			<div class="fc-pair">
+				<div class="fc-en">could you meet monday at 6pm?</div>
+				<div class="fc-fr">Peux-tu me retrouver lundi à 18 heures ?</div>
+			</div>
+		</div>
+	</section>
 
-	<h2>DELF B2</h2>
+	<!-- ── Notes ── -->
+	<section>
+		<h2>Notes</h2>
+		<div class="notes-block">- Paris
+  - Procope – https://www.procope.com/en
+    premier restaurant à servir du café, Ben Diderot, Voltaire, Franklin
+- À faire
+  - Parcourir le livre de grammaire française (rouge), enregistrer toutes les phrases marquées sous forme de fiches, puis développer</div>
+	</section>
 
-	<a class="easylink"
-	   href="http://www.delfdalf.fr/exemple-sujet-delf-b2-tous-publics.html">Exemples de sujets DELF B2 Tous Publics</a><br />
-	<a class="easylink" href="https://www.learninginstitute.ch/sprachkurse/franzoesischkurs/delf-b1-und-delf-b2/">Learning Institute - Übungen - mp3 etc.</a><br />
-	<a class="easylink" href="uuuuu">ttttttttttttttttt</a><br />
-	<a class="easylink" href="uuuuu">ttttttttttttttttt</a><br />
-	<a class="easylink" href="uuuuu">ttttttttttttttttt</a><br />
-
-
-
-	</p>
-
-	<h2>arrondissements</h2>
-	<img src="images/arrondissements.jpg" />
-
-
-
-	<h2>departments</h2>
-	<img src="images/departments.png" />
-
-	<h2>cultural regions</h2>
-	<img src="images/cultural_regions.png" />
-
-
-	<h2>1980s French Atlas Map</h2>
-	<img src="images/french_atlas_map_1980s.jpg" />
-
-
-
-
-
-	<p>These are flashcards recorded in <a href="http://www.tanguay.info/datapod">Datapod format</a> so that they can
-		later serve as a data source. Until then simply view in mobile browser<br />show English, test yourself on
-		French:</p>
-
-	<pre style="background-color:lightgreen;padding:10px">
-
-		==fc
-		a call for ideas
-		un appel � id�es
-
-		==fc
-		no matter what your age or profession
-		sans limitations d'�ge ni de profession
-
-		==fc
-		and the winners will be generously rewdared
-		et les vainqueurs seront g�n�reusement r�comp�nses
-
-		==fc
-		at the current exchange rate
-		au cours actuel
-
-		==fc
-		Your offer to meet on Monday at 6pm sounds great.
-		Ta proposition de rencontre pour lundi 18h me convient.
-
-		==fc
-		That would give me a change to discover a new cafe.
-		Ce sera aussi l'occasion pour moi de d�couvrir ce caf�.
-
-		==fc
-		if for some reason you can't make it, text me
-		si tu as un emp�chement, envoie-moi un SMS
-
-		==fc
-		could you meet monday at 6pm?
-		Peux-tu me retrouver lundi � 18 heures ?
-
-
-
-	</pre>
-	
-	
-	<pre>
-- Paris
-	- Precope - https://www.procope.com/en - premier restaurant à servir du café, Ben Diderot, Voltaire, Franklin 
-- todo
-	- go through French grammar book (red) and record all marked phrases as flashcards, then expand
-	</pre>
-
-
+</div><!-- /page -->
 </body>
-
 </html>
